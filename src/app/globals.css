@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Kubera Chit Funds — Festive South Indian Treasury Palette */
+  --kubera-navy: #0B2259;
+  --kubera-navy-deep: #07173D;
+  --kubera-gold: #F2B522;
+  --kubera-gold-soft: #FDEAB8;
+  --kubera-emerald: #118A5B;
+  --kubera-coral: #E5533D;
+  --kubera-violet: #6C4CD3;
+  --kubera-ivory: #FAF8F2;
+
+  /* Semantic tokens — Light Mode */
+  --background: #FAF8F2;
+  --foreground: #0B2259;
+  --card: #FFFFFF;
+  --card-foreground: #0B2259;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B2259;
+  --primary: #0B2259;
+  --primary-foreground: #FAF8F2;
+  --secondary: #F2ECE0;
+  --secondary-foreground: #0B2259;
+  --muted: #F1EDE3;
+  --muted-foreground: #506082;
+  --accent: #F2B522;
+  --accent-foreground: #0B2259;
+  --destructive: #E5533D;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5DEC9;
+  --input: #DDD4BC;
+  --ring: #F2B522;
+  --radius: 0.875rem;
+
+  /* Sidebar */
+  --sidebar: #0B2259;
+  --sidebar-foreground: #F8F5EC;
+  --sidebar-muted: #B8C4E0;
+  --sidebar-accent: #14327A;
+  --sidebar-border: #1C3E8F;
+}
+
+.dark {
+  --background: #07122B;
+  --foreground: #F5F1E6;
+  --card: #0E1F47;
+  --card-foreground: #F5F1E6;
+  --popover: #0E1F47;
+  --popover-foreground: #F5F1E6;
+  --primary: #F2B522;
+  --primary-foreground: #07122B;
+  --secondary: #162B5C;
+  --secondary-foreground: #F5F1E6;
+  --muted: #132552;
+  --muted-foreground: #A6B4D4;
+  --accent: #F2B522;
+  --accent-foreground: #07122B;
+  --destructive: #FF6B57;
+  --destructive-foreground: #07122B;
+  --border: #20376E;
+  --input: #274280;
+  --ring: #F2B522;
+
+  --sidebar: #050D21;
+  --sidebar-foreground: #F5F1E6;
+  --sidebar-muted: #93A5CC;
+  --sidebar-accent: #112452;
+  --sidebar-border: #1B3166;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-navy: #0B2259;
+  --color-navy-deep: #07173D;
+  --color-gold: #F2B522;
+  --color-emerald-brand: #118A5B;
+  --color-coral: #E5533D;
+  --color-violet-brand: #6C4CD3;
+  --color-ivory: #FAF8F2;
+
+  --font-sans: var(--font-jakarta), var(--font-tamil), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-serif-display), var(--font-tamil), Georgia, serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+  max-width: 100vw;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-money {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle festive treasury kolam-inspired top hairline */
+.treasury-accent-bar {
+  background: linear-gradient(90deg, #0B2259 0%, #F2B522 35%, #118A5B 68%, #6C4CD3 100%);
+}
+
+/* 3D Passbook stamp flip */
+.stamp-perspective {
+  perspective: 800px;
+}
+.stamp-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stamp-flipped {
+  transform: rotateY(180deg);
+}
+.stamp-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.stamp-back {
+  transform: rotateY(180deg);
+}
+
+/* Coin shimmer animation for payment save */
+@keyframes coin-drop-spin {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.6) rotateY(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.08) rotateY(360deg);
+  }
+  55% {
+    transform: translateY(-10px) scale(1) rotateY(540deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(720deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.85) rotateY(900deg);
+  }
+}
+
+.animate-coin-celebration {
+  animation: coin-drop-spin 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-inner,
+  .animate-coin-celebration {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Print receipt formatting */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .receipt-sheet {
+    box-shadow: none !important;
+    border: 1px solid #0B2259 !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}
